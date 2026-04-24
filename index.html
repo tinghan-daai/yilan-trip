@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026三月宜蘭三日遊</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* 隱藏捲軸樣式 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* 頁籤切換效果 */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-stone-100 font-sans pb-10">
+
+    <header class="bg-emerald-700 text-white p-6 shadow-md rounded-b-3xl mb-6">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-2xl md:text-3xl font-bold flex items-center gap-2 mb-2">
+                <i data-lucide="calendar-days" class="w-8 h-8"></i>
+                2026三月宜蘭三日遊
+            </h1>
+            <p class="text-emerald-100 text-sm md:text-base">
+                🐾 寵物同行 • 🥬 五辛素友善 • ❤️ 長輩樂活之旅
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4">
+        <div class="flex overflow-x-auto bg-white rounded-xl shadow-sm mb-6 p-1 no-scrollbar border border-stone-200" id="tabs-container">
+            </div>
+
+        <div id="content-container" class="bg-transparent">
+            </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. 行程與資料設定區 (未來要改文字都在這裡改)
+        // ==========================================
+        const prepItems = [
+            '晚餐食材 (隨緣水餃等)', '調味料', '胡椒鹽', '水餃醬汁', 
+            '飲料', '零食', '野餐墊', '保鮮盒', '餐具', 
+            '擦腳毛巾 (地熱/溫泉公園用)', '便盆椅 (媽媽用)', '扶手 (媽媽用)',
+            '寵物用品', '媽媽的胰島素及隨身藥品'
+        ];
+
+        const itinerary = {
+            day1: {
+                date: '3/20 (五)',
+                events: [
+                    {
+                        time: '08:30-10:00',
+                        title: '出發前往關西服務區',
+                        desc: '國道1號 → 國道3號 → 關西服務區。廷翰去政大接偉軒。',
+                        icon: 'car',
+                        notes: '請記得帶：調味料、飲料、零食、保鮮盒。',
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=關西服務區'
+                    },
+                    {
+                        time: '11:00-12:30',
+                        title: '深坑老街 (午餐 & 採買)',
+                        desc: '深坑兒童遊戲場地下停車場會合 (20元/H) → 離老街超近。逛街、用餐、買晚餐食物。',
+                        icon: 'utensils',
+                        tags: ['寵物友善', '五辛素/純素'],
+                        food: '大樹下串燒臭豆腐(素)、德福素食店(無法內用)、蔬植(純素,坐不下)、喫彳素食點心坊、陳家豆腐(寬敞)、老街頭炭燒豆腐霜淇淋',
+                        mom: '媽媽可吃：臭豆腐、滷桂竹筍、炒青菜',
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=深坑老街',
+                        websiteUrl: 'https://newtaipei.travel/zh-tw/attractions/detail/109911',
+                        image: '/圖片1.jpg',
+                        imageCaption: '📍 深坑老街推薦步行與採買路線圖'
+                    },
+                    {
+                        time: '13:20-15:00',
+                        title: '台灣足鞋健康知識館',
+                        desc: '透過專業導覽了解雙腳健康。含製程走廊導覽、電腦足壓檢測體驗(市值500元)、足部健康課程及健康鞋墊DIY製作體驗。',
+                        icon: 'map-pin',
+                        cost: '150元/人(全額可折抵消費)，75歲↑及身障者免費',
+                        tags: ['寵物禁入'],
+                        petAlert: '寵物禁入 (由廷翰照顧)',
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=台灣足鞋健康知識館',
+                        websiteUrl: 'http://www.drfoot.com.tw/'
+                    },
+                    {
+                        time: '15:30-16:30',
+                        title: '虎牌米粉那個年代觀光工廠',
+                        desc: '門票不玩DIY能換禮品，懷舊街景古早味米粉免費吃到飽。外圍時光隧道3D彩繪牆外拍。PaMi曾拌麵宜蘭館外帶檸檬冬瓜茶。',
+                        icon: 'map-pin',
+                        cost: '全票:200元，優惠票:100元(65歲、身障及陪伴者)。憑券折抵消費100元。免停車費。',
+                        tags: ['寵物不落地'],
+                        mom: '媽媽可吃：炒米粉',
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=虎牌米粉那個年代觀光工廠',
+                        websiteUrl: 'https://www.tigerfood.com.tw/'
+                    },
+                    {
+                        time: '16:40-18:00',
+                        title: '入住 畫宿文旅民宿',
+                        desc: '宜蘭包棟VILLA (2晚共23000元)。房型：廷翰家101(四人)、媽媽玉貞阿姨302(四人)、威宏柏如301(二人)。幫媽媽洗澡、房間休息。途中去全聯宜蘭五結買隨緣冷凍水餃。',
+                        icon: 'home',
+                        tags: ['寵物友善'],
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=宜蘭畫宿文旅民宿',
+                        websiteUrl: 'https://hwasu.ylbnb.tw/index.php'
+                    },
+                    {
+                        time: '18:00-21:00',
+                        title: '民宿晚餐與歡唱時光',
+                        desc: '享用自煮晚餐 (水餃、燙蔬菜、湯、水餃醬汁)。享受卡拉OK渡假時光。',
+                        icon: 'utensils',
+                        momAlert: '媽媽打胰島素！',
+                        mom: '媽媽可吃：燙青菜等'
+                    },
+                    {
+                        time: '21:00-',
+                        title: '房間休息',
+                        desc: '為明天的行程充飽電！',
+                        icon: 'coffee'
+                    }
+                ]
+            },
+            day2: {
+                date: '3/21 (六)',
+                events: [
+                    {
+                        time: '06:30-09:00',
+                        title: '早晨準備與早餐',
+                        desc: '享用民宿早餐。9:00 準時出發。',
+                        icon: 'coffee',
+                        momAlert: '媽媽打胰島素！'
+                    },
+                    {
+                        time: '09:30-10:00',
+                        title: '採買溫泉食材',
+                        desc: '前往清水地熱必經路口（三星著名排隊卜肉與蔥油餅老店旁），購買溫泉食材(蛋、玉米、茭白筍、地瓜、花生、菱角等)及飲料。',
+                        icon: 'utensils',
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=宜蘭三星鄉天送埤卜肉'
+                    },
+                    {
+                        time: '10:20-11:00',
+                        title: '採買熟食',
+                        desc: '蘭馨粿琴茶粿、祥合發煙燻滷味',
+                        icon: 'utensils',
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=蘭馨粿琴茶粿'
+                    },
+                    {
+                        time: '11:00-11:30',
+                        title: '前往清水地熱公園',
+                        desc: '開車前往清水地熱公園。',
+                        icon: 'car',
+                        tags: ['寵物友善'],
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=清水地熱公園',
+                        websiteUrl: 'https://www.no9.com.tw/about4.php'
+                    },
+                    {
+                        time: '11:30-13:30',
+                        title: '清水地熱 - 溫泉煮食與泡腳',
+                        desc: '午餐溫泉煮食、泡腳放鬆。停車50/次，廁所乾淨。',
+                        icon: 'map-pin',
+                        notes: '自備：野餐墊、保鮮盒、胡椒鹽、飲料、餐具、擦腳毛巾'
+                    },
+                    {
+                        time: '13:30-14:10',
+                        title: '前往梅花湖',
+                        desc: '開車前往梅花湖。',
+                        icon: 'navigation',
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=梅花湖風景區'
+                    },
+                    {
+                        time: '14:10-16:00',
+                        title: '暢遊梅花湖',
+                        desc: '步行/散步約1小時。包含賞鳥平台、湖心島。天ㄟ咖啡享用下午茶。',
+                        icon: 'map-pin',
+                        cost: '免門票',
+                        tags: ['寵物可落地'],
+                        mom: '媽媽可吃：桂花紅烏龍、一小口蛋糕',
+                        websiteUrl: 'https://www.facebook.com/Tan.a.Cafe.by.the.Lake/'
+                    },
+                    {
+                        time: '16:20-17:30',
+                        title: '回民宿休息 / 周邊散步',
+                        desc: '部分人員回民宿幫媽媽洗澡、房間休息。其他人可前往冬山河步道、武淵水火同源散步。',
+                        icon: 'home'
+                    },
+                    {
+                        time: '17:50-18:50',
+                        title: '蔬泰鄉雲泰素食晚餐',
+                        desc: '享用美味的素食泰式料理。',
+                        icon: 'utensils',
+                        tags: ['寵物友善', '素食'],
+                        momAlert: '媽媽打胰島素！',
+                        mom: '媽媽可吃：打拋飯、烘蛋、青菜',
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=蔬泰鄉雲泰素食',
+                        websiteUrl: 'https://www.facebook.com/p/%E8%94%AC%E6%B3%B0%E9%84%89-100063749358108/'
+                    },
+                    {
+                        time: '19:00-21:00',
+                        title: '民宿休閒活動',
+                        desc: '大家聚在一起聊天、休閒。',
+                        icon: 'home'
+                    }
+                ]
+            },
+            day3: {
+                date: '3/22 (日)',
+                events: [
+                    {
+                        time: '06:30-09:00',
+                        title: '早晨準備與早餐',
+                        desc: '享用民宿早餐。9:00 辦理退房。',
+                        icon: 'coffee',
+                        momAlert: '媽媽打胰島素！'
+                    },
+                    {
+                        time: '09:30-11:10',
+                        title: '橘之鄉蜜餞形象館',
+                        desc: '全台第一家蜜餞觀光工廠，主打不添加糖精、色素、防腐劑。有巨型桌椅、生津金棗茶免費喝、唯美玻璃屋咖啡館。',
+                        icon: 'map-pin',
+                        cost: '免門票，免費停車',
+                        tags: ['寵物友善'],
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=橘之鄉蜜餞形象館',
+                        websiteUrl: 'https://www.agrioz.com.tw/'
+                    },
+                    {
+                        time: '11:30-13:00',
+                        title: 'Mercy暮曦蔬食創意料理 (慶生午餐)',
+                        desc: '享用創意蔬食午餐，餐後慶生（已向餐廳訂製巴斯克起司蛋糕）。',
+                        icon: 'utensils',
+                        tags: ['寵物友善', '素食'],
+                        mom: '媽媽可吃：蘿蔔糕、天婦羅…',
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mercy暮曦蔬食創意料理',
+                        websiteUrl: 'https://www.facebook.com/p/Mercy-%E6%9A%AE%E6%9B%A6%E8%94%AC%E9%A3%9F%E5%89%B5%E6%84%8F%E6%96%99%E7%90%86-100072251386580/'
+                    },
+                    {
+                        time: '13:20-14:30',
+                        title: '礁溪溫泉公園',
+                        desc: '森林公園步道，走到溫泉風呂來回約20分鐘，享受暖呼呼的足湯與芬多精。入口設有收費停車場。',
+                        icon: 'map-pin',
+                        cost: '免門票',
+                        tags: ['寵物友善'],
+                        mapUrl: 'https://www.google.com/maps/search/?api=1&query=礁溪溫泉公園',
+                        websiteUrl: 'https://jiaoxi-tourism.tw/index.php/zh/news/item/125-view06'
+                    },
+                    {
+                        time: '16:00-17:00',
+                        title: '北返與晚餐',
+                        desc: '廷翰送偉軒回政大。關西服務區上廁所、吃點心、買晚餐。',
+                        icon: 'car'
+                    },
+                    {
+                        time: '18:00-18:30',
+                        title: '平安賦歸',
+                        desc: '回到可愛的家。威宏送真智姨回家。',
+                        icon: 'home'
+                    }
+                ]
+            }
+        };
+
+        const tabs = [
+            { id: 'prep', label: '行前準備', icon: 'check-square' },
+            { id: 'day1', label: '3/20 (五)', icon: 'map-pin' },
+            { id: 'day2', label: '3/21 (六)', icon: 'map-pin' },
+            { id: 'day3', label: '3/22 (日)', icon: 'map-pin' }
+        ];
+
+        let activeTabId = 'day1';
+
+        // ==========================================
+        // 2. 畫面渲染邏輯 (這區塊負責把資料畫到螢幕上)
+        // ==========================================
+        function render() {
+            renderTabs();
+            renderContent();
+            // 重新載入圖示
+            lucide.createIcons();
+        }
+
+        function switchTab(tabId) {
+            activeTabId = tabId;
+            render();
+        }
+
+        function renderTabs() {
+            const container = document.getElementById('tabs-container');
+            container.innerHTML = tabs.map(tab => `
+                <button onclick="switchTab('${tab.id}')"
+                    class="flex-1 min-w-[100px] flex items-center justify-center gap-1.5 py-3 px-2 text-sm md:text-base font-medium rounded-lg transition-colors ${
+                        activeTabId === tab.id
+                            ? 'bg-emerald-600 text-white shadow'
+                            : 'text-stone-600 hover:bg-stone-100'
+                    }">
+                    <i data-lucide="${tab.icon}" class="w-4 h-4"></i>
+                    ${tab.label}
+                </button>
+            `).join('');
+        }
+
+        function renderContent() {
+            const container = document.getElementById('content-container');
+            let html = '';
+
+            // 行前準備
+            if (activeTabId === 'prep') {
+                html = `
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200">
+                        <h2 class="text-xl font-bold text-stone-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="check-square" class="w-6 h-6 text-emerald-600"></i>
+                            行前攜帶物品清單
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${prepItems.map((item, index) => `
+                                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-stone-50 border border-transparent hover:border-stone-100 transition-colors cursor-pointer">
+                                    <input type="checkbox" class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500" id="prep-${index}">
+                                    <span class="text-stone-700">${item}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } 
+            // 每日行程
+            else if (itinerary[activeTabId]) {
+                const dayData = itinerary[activeTabId];
+                html = `
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between mb-4 px-2">
+                            <h2 class="text-2xl font-bold text-stone-800">${dayData.date} 行程</h2>
+                        </div>
+                        <div class="relative border-l-2 border-emerald-200 ml-4 md:ml-6 space-y-8 pb-4">
+                            ${dayData.events.map(event => `
+                                <div class="relative pl-6 md:pl-8 pr-2">
+                                    <div class="absolute -left-[17px] top-1 w-8 h-8 bg-white border-4 border-emerald-500 rounded-full flex items-center justify-center shadow-sm">
+                                        <div class="w-2 h-2 bg-emerald-600 rounded-full"></div>
+                                    </div>
+                                    
+                                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200 hover:shadow-md transition-shadow">
+                                        <div class="flex flex-col md:flex-row md:items-start justify-between gap-2 mb-3">
+                                            <h3 class="text-lg font-bold text-stone-800 flex items-center gap-2">
+                                                <span class="p-1.5 bg-emerald-100 text-emerald-700 rounded-lg">
+                                                    <i data-lucide="${event.icon}" class="w-5 h-5"></i>
+                                                </span>
+                                                ${event.title}
+                                            </h3>
+                                            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm font-semibold shrink-0 w-fit">
+                                                <i data-lucide="clock" class="w-4 h-4"></i>
+                                                ${event.time}
+                                            </span>
+                                        </div>
+
+                                        <p class="text-stone-600 leading-relaxed mb-4">${event.desc}</p>
+
+                                        ${event.tags ? `
+                                            <div class="flex flex-wrap gap-2 mb-4">
+                                                ${event.tags.map(tag => {
+                                                    let bg = 'bg-stone-100 text-stone-700';
+                                                    if (tag.includes('寵物友善') || tag.includes('寵物可落地')) bg = 'bg-orange-100 text-orange-800 border border-orange-200';
+                                                    if (tag.includes('禁入') || tag.includes('不落地')) bg = 'bg-red-100 text-red-800 border border-red-200';
+                                                    if (tag.includes('素')) bg = 'bg-green-100 text-green-800 border border-green-200';
+                                                    return `<span class="text-xs px-2.5 py-1 rounded-md font-medium ${bg}">${tag}</span>`;
+                                                }).join('')}
+                                            </div>
+                                        ` : ''}
+
+                                        <div class="space-y-2 mt-4 text-sm">
+                                            ${event.momAlert ? `<div class="flex items-start gap-2 p-3 bg-red-50 text-red-700 rounded-xl border border-red-100"><i data-lucide="heart-pulse" class="w-5 h-5 shrink-0 mt-0.5 text-red-600"></i><div class="font-bold">${event.momAlert}</div></div>` : ''}
+                                            ${event.petAlert ? `<div class="flex items-start gap-2 p-3 bg-red-50 text-red-700 rounded-xl border border-red-100"><i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5 text-red-600"></i><div>${event.petAlert}</div></div>` : ''}
+                                            ${event.mom ? `<div class="flex items-start gap-2 p-3 bg-pink-50 text-pink-700 rounded-xl border border-pink-100"><i data-lucide="heart-pulse" class="w-5 h-5 shrink-0 mt-0.5"></i><div>${event.mom}</div></div>` : ''}
+                                            ${event.food ? `<div class="flex items-start gap-2 p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-100"><i data-lucide="utensils" class="w-5 h-5 shrink-0 mt-0.5"></i><div><strong class="block mb-1">素食選擇：</strong>${event.food}</div></div>` : ''}
+                                            ${event.cost ? `<div class="flex items-start gap-2 p-3 bg-blue-50 text-blue-800 rounded-xl border border-blue-100"><i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5"></i><div>${event.cost}</div></div>` : ''}
+                                            ${event.notes ? `<div class="flex items-start gap-2 p-3 bg-amber-50 text-amber-800 rounded-xl border border-amber-100"><i data-lucide="alert-circle" class="w-5 h-5 shrink-0 mt-0.5"></i><div>${event.notes}</div></div>` : ''}
+                                        </div>
+
+                                        ${event.image ? `
+                                            <div class="mt-4 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 shadow-sm">
+                                                <img src="${event.image}" alt="${event.imageCaption || event.title}" class="w-full h-auto object-cover max-h-[400px]" onerror="this.onerror=null; this.src='https://placehold.co/600x400/e2e8f0/64748b?text=Image+Not+Found';">
+                                                ${event.imageCaption ? `<div class="p-2.5 text-center text-xs font-bold text-stone-600 bg-white border-t border-stone-100">${event.imageCaption}</div>` : ''}
+                                            </div>
+                                        ` : ''}
+
+                                        ${(event.mapUrl || event.websiteUrl) ? `
+                                            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-stone-100">
+                                                ${event.mapUrl ? `<a href="${event.mapUrl}" target="_blank" rel="noreferrer" class="flex-1 min-w-[140px] flex items-center justify-center gap-1.5 px-4 py-2.5 bg-blue-50 text-blue-700 rounded-xl hover:bg-blue-100 transition-colors text-sm font-bold"><i data-lucide="map" class="w-4 h-4"></i>Google 地圖導航</a>` : ''}
+                                                ${event.websiteUrl ? `<a href="${event.websiteUrl}" target="_blank" rel="noreferrer" class="flex-1 min-w-[140px] flex items-center justify-center gap-1.5 px-4 py-2.5 bg-stone-50 text-stone-700 rounded-xl hover:bg-stone-100 border border-stone-200 transition-colors text-sm font-bold"><i data-lucide="external-link" class="w-4 h-4"></i>官方網站</a>` : ''}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        // 頁面載入時首次渲染
+        document.addEventListener('DOMContentLoaded', () => {
+            render();
+        });
+
+    </script>
+</body>
+</html>
